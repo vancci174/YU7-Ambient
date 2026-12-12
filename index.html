@@ -1,1 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100e20">
+<title>YU7 氛围灯控制</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100e20;color:#fff;
+ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+ padding:24px 18px 40px;
+}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:23px;margin:0}
+.sub{color:#9993b8;font-size:12px;margin-top:7px}
+.status{font-size:12px;color:#ffcc75}
+.card{
+ background:#1c1930;border:1px solid #302a4b;
+ border-radius:20px;padding:20px;margin-top:20px;
+}
+.label{font-size:15px;font-weight:600;margin-bottom:16px}
+.switch{
+ width:54px;height:30px;border-radius:20px;
+ background:#514b68;position:relative;border:0;
+}
+.switch:after{
+ content:"";position:absolute;width:24px;height:24px;
+ border-radius:50%;background:white;left:3px;top:3px;
+ transition:.2s;
+}
+.switch.on{background:#a879ff}
+.switch.on:after{left:27px}
+.row{display:flex;justify-content:space-between;align-items:center}
+input[type=color]{
+ width:100%;height:65px;border:0;background:none;
+ cursor:pointer;
+}
+input[type=range]{width:100%;accent-color:#ad83ff}
+.value{color:#c4a6ff;font-size:14px}
+.colors{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.color{
+ width:100%;aspect-ratio:1;border-radius:50%;
+ border:2px solid #ffffff30;cursor:pointer;
+}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mode{
+ padding:14px 8px;border-radius:12px;
+ background:#29243f;color:#ddd;border:1px solid #40385e;
+ font-size:14px;
+}
+.mode.active{border-color:#b38aff;color:#c9aaff;background:#392b57}
+.note{font-size:11px;color:#827b9d;line-height:1.7;margin-top:20px}
+</style>
+</head>
+<body>
 
+<header>
+ <div>
+  <h1>YU7 氛围灯</h1>
+  <div class="sub">SMART AMBIENT LIGHTING</div>
+ </div>
+ <div class="status">● 未连接车辆</div>
+</header>
+
+<div class="card">
+ <div class="row">
+  <div class="label">氛围灯电源</div>
+  <button class="switch on" id="power"></button>
+ </div>
+ <div class="sub">开启或关闭氛围灯</div>
+</div>
+
+<div class="card">
+ <div class="label">自定义颜色</div>
+ <input type="color" id="picker" value="#a56cff">
+ <div class="row">
+  <span>当前颜色</span>
+  <span class="value" id="hex">#A56CFF</span>
+ </div>
+ <div class="colors" style="margin-top:18px">
+  <button class="color" style="background:#ff3434" data-color="#ff3434"></button>
+  <button class="color" style="background:#ff8b32" data-color="#ff8b32"></button>
+  <button class="color" style="background:#ffe34d" data-color="#ffe34d"></button>
+  <button class="color" style="background:#35e78b" data-color="#35e78b"></button>
+  <button class="color" style="background:#38baff" data-color="#38baff"></button>
+  <button class="color" style="background:#4565ff" data-color="#4565ff"></button>
+  <button class="color" style="background:#a56cff" data-color="#a56cff"></button>
+  <button class="color" style="background:#ff62c5" data-color="#ff62c5"></button>
+  <button class="color" style="background:#ffffff" data-color="#ffffff"></button>
+  <button class="color" style="background:#ffb7a1" data-color="#ffb7a1"></button>
+ </div>
+</div>
+
+<div class="card">
+ <div class="row">
+  <div class="label">亮度调节</div>
+  <span class="value" id="brightnessValue">80%</span>
+ </div>
+ <input type="range" id="brightness" min="0" max="100" value="80">
+</div>
+
+<div class="card">
+ <div class="label">灯光效果</div>
+ <div class="modes">
+  <button class="mode active">常亮</button>
+  <button class="mode">呼吸</button>
+  <button class="mode">渐变</button>
+  <button class="mode">流光</button>
+ </div>
+</div>
+
+<div class="note">
+YU7 AMBIENT LIGHT CONTROL<br>
+当前为网页界面演示版本，所有操作仅改变页面显示，尚未连接车辆控制接口。
+</div>
+
+<script>
+const power=document.getElementById('power');
+power.onclick=()=>power.classList.toggle('on');
+
+const picker=document.getElementById('picker');
+const hex=document.getElementById('hex');
+
+function setColor(color){
+ picker.value=color;
+ hex.textContent=color.toUpperCase();
+}
+picker.oninput=()=>setColor(picker.value);
+
+document.querySelectorAll('.color').forEach(btn=>{
+ btn.onclick=()=>setColor(btn.dataset.color);
+});
+
+const brightness=document.getElementById('brightness');
+brightness.oninput=()=>{
+ document.getElementById('brightnessValue').textContent=brightness.value+'%';
+};
+
+document.querySelectorAll('.mode').forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+ };
+});
+</script>
+</body>
+</html>
